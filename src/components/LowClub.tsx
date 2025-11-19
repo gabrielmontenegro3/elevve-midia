@@ -12,7 +12,7 @@ interface Notification {
   zIndex: number
 }
 
-const LowClub = () => {
+const Elevve = () => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [notifications] = useState<Notification[]>([
     // Notificações em cima - Atrás do corpo (z-index menor)
@@ -40,7 +40,7 @@ const LowClub = () => {
       app: "PIX",
       title: "Transferência PIX Recebida",
       message: "Você recebeu uma transferência de R$800",
-      position: { bottom: "20%", left: "35%" },
+      position: { bottom: "00%", left: "35%" },
       delay: 0.1,
       zIndex: 30,
     },
@@ -49,7 +49,7 @@ const LowClub = () => {
       app: "PIX",
       title: "Transferência Recebida",
       message: "Você recebeu uma transferência de R$1.200",
-      position: { bottom: "20%", right: "35%" },
+      position: { bottom: "00%", right: "35%" },
       delay: 0.15,
       zIndex: 30,
     },
@@ -60,6 +60,9 @@ const LowClub = () => {
       {/* Primeira Seção - Hero com Logo, Texto e Imagem */}
       <div className="bg-[#0a0a0a] text-white relative overflow-hidden">
         <div className="container mx-auto px-4 py-8 relative z-10">
+          {/* Componente de carrossel no topo */}
+          <ElevvePatternBackground />
+
           {/* Logo Elevve Midia */}
           <motion.div
             initial={{ opacity: 0, y: -20 }}
@@ -101,7 +104,7 @@ const LowClub = () => {
           </motion.div>
 
           {/* Área da imagem com notificações */}
-          <div className="relative min-h-[500px] flex items-center justify-center overflow-hidden pb-32">
+          <div className="relative min-h-[500px] flex items-center justify-center overflow-hidden pb-8">
             {/* Notificações em cima - Atrás do corpo */}
             {notifications.filter(n => n.position.top && n.zIndex === 10).map((notification) => (
               <NotificationCard
@@ -135,6 +138,9 @@ const LowClub = () => {
               />
             ))}
           </div>
+
+          {/* Componente de carrossel abaixo da foto */}
+          <ElevvePatternBackground />
         </div>
       </div>
 
@@ -237,7 +243,7 @@ const LowClub = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="flex justify-center pt-4"
+              className="flex justify-center pt-4 relative z-0"
             >
               <LiquidButtonCTA />
             </motion.div>
@@ -351,14 +357,13 @@ const ProfitCard = ({ amount }: { amount: string }) => {
 // Componente de botão CTA
 const LiquidButtonCTA = () => {
   return (
-    <div className="relative inline-block">
-      {/* Efeito de luz vermelha neon atrás do botão - Mais intenso */}
-      <div className="absolute inset-0 bg-[#ff073a] blur-3xl opacity-100 rounded-full -z-10 scale-150"></div>
-      <div className="absolute inset-0 bg-[#ff1744] blur-2xl opacity-60 rounded-full -z-10 scale-125"></div>
+    <div className="relative inline-block z-0">
+      {/* Efeito de luz vermelha neon atrás do botão */}
+      <div className="absolute inset-0 bg-[#ff073a] blur-3xl opacity-80 rounded-full scale-125" style={{ zIndex: -1 }}></div>
       
-      <button className="relative px-16 py-6 rounded-full font-bold text-white text-lg md:text-xl overflow-hidden">
+      <button className="relative px-16 py-6 rounded-full font-bold text-white text-lg md:text-xl overflow-visible z-10">
         {/* Base sólida do botão - Efeito de luz vermelha neon */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#991b1b] via-[#ff073a] to-[#dc2626] opacity-95"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#991b1b] via-[#ff073a] to-[#dc2626] opacity-95 rounded-full"></div>
         
         {/* Conteúdo do botão */}
         <span className="relative z-20 flex items-center gap-3 tracking-wider">
@@ -366,6 +371,101 @@ const LiquidButtonCTA = () => {
           <ArrowRight className="w-5 h-5" />
         </span>
       </button>
+    </div>
+  )
+}
+
+// Componente de fundo com ELEVVE repetido
+const ElevvePatternBackground = () => {
+  const itemsPerRow = 6;
+  const row1Items = Array.from({ length: itemsPerRow });
+  const row2Items = Array.from({ length: itemsPerRow });
+  
+  // Criar múltiplas cópias para loop infinito perfeito
+  const row1Duplicated = [...row1Items, ...row1Items, ...row1Items];
+  const row2Duplicated = [...row2Items, ...row2Items, ...row2Items];
+  
+  return (
+    <div className="relative w-full py-4 overflow-hidden bg-[#0a0a0a]">
+      <div className="relative z-5 space-y-0.2 md:space-y-1">
+        {/* Linha de cima - move para direita */}
+        <div className="overflow-hidden">
+          <motion.div
+            className="flex gap-10 md:gap-6 px-4 md:px-6"
+            animate={{
+              x: ['0%', '-33.333%'],
+            }}
+            transition={{
+              duration: 20,
+              repeat: Infinity,
+              ease: 'linear',
+            }}
+            style={{
+              width: '300%',
+            }}
+          >
+            {row1Duplicated.map((_, i) => (
+              <motion.div
+                key={`row1-${i}`}
+                className="text-center flex-shrink-0"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.3 }}
+                transition={{ duration: 0.5, delay: i * 0.02 }}
+              >
+                <span 
+                  className="text-sm md:text-base lg:text-lg font-bold text-[#ff073a] whitespace-nowrap"
+                  style={{
+                    textShadow: '0 0 6px rgba(255, 7, 58, 0.6), 0 0 12px rgba(255, 7, 58, 0.4)',
+                    letterSpacing: '0.1em',
+                    fontWeight: 700
+                  }}
+                >
+                  ELEVVE
+                </span>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+
+        {/* Linha de baixo - move para esquerda */}
+        <div className="overflow-hidden">
+          <motion.div
+            className="flex gap-10 md:gap-6 px-4 md:px-6"
+            animate={{
+              x: ['-33.333%', '0%'],
+            }}
+            transition={{
+              duration: 20,
+              repeat: Infinity,
+              ease: 'linear',
+            }}
+            style={{
+              width: '300%',
+            }}
+          >
+            {row2Duplicated.map((_, i) => (
+              <motion.div
+                key={`row2-${i}`}
+                className="text-center flex-shrink-0"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.3 }}
+                transition={{ duration: 0.5, delay: i * 0.02 }}
+              >
+                <span 
+                  className="text-sm md:text-base lg:text-lg font-bold text-[#ff073a] whitespace-nowrap"
+                  style={{
+                    textShadow: '0 0 6px rgba(255, 7, 58, 0.6), 0 0 12px rgba(255, 7, 58, 0.4)',
+                    letterSpacing: '0.1em',
+                    fontWeight: 700
+                  }}
+                >
+                  ELEVVE
+                </span>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </div>
     </div>
   )
 }
@@ -447,5 +547,5 @@ const NotificationCard = ({ notification }: { notification: Notification }) => {
   )
 }
 
-export default LowClub
+export default Elevve
 

@@ -1,9 +1,9 @@
-import LowClub from "@/components/LowClub"
+import Elevve from "@/components/LowClub"
 
 function App() {
   return (
     <div className="min-h-screen">
-      <LowClub />
+      <Elevve />
     </div>
   )
 }
